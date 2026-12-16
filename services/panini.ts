@@ -99,7 +99,7 @@ export async function createPanini(
 
   const image = formData.get("image");
   if (!(image instanceof File) || image.size === 0) {
-    revalidateTag(ALL_PANINI_TAG);
+    revalidateTag(ALL_PANINI_TAG, { expire: 0 });
     return { message: "Panini created with placeholder image" };
   }
 
@@ -130,7 +130,7 @@ export async function createPanini(
     });
     return { error: "Failed to upload image" };
   }
-  revalidateTag(ALL_PANINI_TAG);
+  revalidateTag(ALL_PANINI_TAG, { expire: 0 });
 
   return { message: "Panini created" };
 }
@@ -155,7 +155,7 @@ export async function destroyPanini(
       id,
     },
   });
-  revalidateTag(ALL_PANINI_TAG);
+  revalidateTag(ALL_PANINI_TAG, { expire: 0 });
 
   return { message: "Panini deleted" };
 }

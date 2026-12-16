@@ -9,9 +9,9 @@ import { Readable } from "node:stream";
  */
 export async function GET(
   request: Request,
-  { params }: { params: { id: string } },
+  { params }: { params: Promise<{ id: string }> },
 ) {
-  const id = Number(params.id);
+  const id = Number((await params).id);
   if (!Number.isInteger(id)) {
     return new Response("Invalid panini ID", { status: 400 });
   }

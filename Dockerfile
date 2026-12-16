@@ -1,4 +1,4 @@
-FROM node:21-alpine AS base
+FROM node:26-alpine AS base
 
 # Install dependencies only when needed
 FROM base AS deps
@@ -11,6 +11,7 @@ COPY package.json package-lock* ./
 RUN npm ci
 
 COPY prisma ./prisma/
+COPY prisma.config.ts ./
 RUN npx prisma generate
 
 # Rebuild the source code only when needed

@@ -1,8 +1,7 @@
 "use client";
 
 import { CreatePaniniAction } from "@/services/panini";
-import { useEffect, useRef } from "react";
-import { useFormState } from "react-dom";
+import { useActionState, useEffect, useRef } from "react";
 
 export type PaniniFormProps = {
   action: CreatePaniniAction;
@@ -10,7 +9,7 @@ export type PaniniFormProps = {
 
 export const PaniniForm = ({ action }: PaniniFormProps) => {
   const formRef = useRef<HTMLFormElement>(null);
-  const [state, formAction] = useFormState(action, {});
+  const [state, formAction] = useActionState(action, {});
 
   useEffect(() => {
     formRef.current?.reset();

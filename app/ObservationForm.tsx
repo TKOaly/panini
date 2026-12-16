@@ -1,9 +1,8 @@
 "use client";
 
 import { Panini } from "@prisma/client";
-import { useEffect, useState } from "react";
+import { useActionState, useState } from "react";
 import { PaniniImage } from "./PaniniImage";
-import { useFormState } from "react-dom";
 import type { CreateObservationAction } from "@/services/observation";
 
 type ObservationFormProps = {
@@ -37,11 +36,17 @@ export const ObservationForm = ({ paninis, action }: ObservationFormProps) => {
         : [...selectedPaninis, id],
     );
 
-  const [state, formAction] = useFormState(action, {});
-
-  useEffect(() => {
-    setSelectedPaninis([]);
-  }, [state.message]);
+  const [state, formAction] = useActionState(
+    async (
+      previous: Awaited<ReturnType<CreateObservationAction>>,
+      data: FormData,
+    ) => {
+      const result = await action(previous, data);
+      if (result.message) setSelectedPaninis([]);
+      return result;
+    },
+    {},
+  );
 
   return (
     <form

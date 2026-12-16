@@ -3,9 +3,6 @@ import withPWA from "next-pwa";
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   output: "standalone",
-  experimental: {
-    instrumentationHook: true,
-  },
 };
 
 /** @type {import('next-pwa').PWAConfig} */
