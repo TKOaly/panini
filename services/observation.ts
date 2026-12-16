@@ -64,8 +64,8 @@ export async function createObservation(
       },
     });
   }
-  revalidateTag(ALL_OBSERVATIONS_TAG);
-  revalidateTag(ALL_PANINI_TAG);
+  revalidateTag(ALL_OBSERVATIONS_TAG, { expire: 0 });
+  revalidateTag(ALL_PANINI_TAG, { expire: 0 });
 
   return { message: "Observation created" };
 }

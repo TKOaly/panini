@@ -2,9 +2,8 @@
 
 import { Panini } from "@prisma/client";
 import { PaniniImage } from "../PaniniImage";
-import { MouseEventHandler } from "react";
+import { MouseEventHandler, useActionState } from "react";
 import { DestroyPaniniAction } from "@/services/panini";
-import { useFormState } from "react-dom";
 
 export const PaniniListItem = ({
   panini,
@@ -20,7 +19,7 @@ export const PaniniListItem = ({
     }
   };
 
-  const [state, formAction] = useFormState(action, {});
+  const [state, formAction] = useActionState(action, {});
 
   return (
     <form
