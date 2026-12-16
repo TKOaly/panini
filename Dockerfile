@@ -11,6 +11,7 @@ COPY package.json package-lock* ./
 RUN npm ci
 
 COPY prisma ./prisma/
+COPY prisma.config.ts ./
 RUN npx prisma generate
 
 # Rebuild the source code only when needed
