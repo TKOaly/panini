@@ -53,6 +53,7 @@ jobs:
         with:
           context: .
           push: true
+          pull: true
           tags: ${{ steps.meta.outputs.tags }}
           labels: ${{ steps.meta.outputs.labels }}
           cache-to: type=gha
@@ -64,12 +65,14 @@ jobs:
           context: .
           target: migrate
           push: true
+          pull: true
           tags: ${{ steps.migrate-meta.outputs.tags }}
           labels: ${{ steps.migrate-meta.outputs.labels }}
           cache-to: type=gha
           cache-from: type=gha
 
       - name: Trigger deployment
+        if: github.ref == 'refs/heads/main'
         uses: aurelien-baudet/workflow-dispatch@v2
         with:
           token: ${{ secrets.DEPLOYMENT_PAT }}
